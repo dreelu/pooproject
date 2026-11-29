@@ -25,9 +25,9 @@ public class AlunoDados {
     public List<Aluno> alunosLista = new ArrayList();
     public Utils u = new Utils();
     public RemocaoAlunoDAO rm = new RemocaoAlunoDAO();
+    public SessionFactory factory = HibernateUtil.getSessionFactory();
 
     public void salvarAluno(Aluno a) {
-        SessionFactory factory = HibernateUtil.getSessionFactory();
         
         for (Aluno al : alunosLista) {
             if (al.getMatricula() == a.getMatricula()) {
