@@ -7,8 +7,8 @@ package com.uespi.pooproject.swing;
 import com.uespi.pooproject.Bean.Aluno;
 import com.uespi.pooproject.dados.AlunoDados;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
+import com.uespi.pooproject.utils.Utils;
 
 /**
  *
@@ -17,7 +17,7 @@ import java.util.List;
 public class TelaPesquisa extends javax.swing.JDialog {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaPesquisa.class.getName());
-
+    private static Utils u = new Utils();
     private AlunoDados dados;
 
     /**
@@ -112,13 +112,7 @@ public class TelaPesquisa extends javax.swing.JDialog {
             return;
         }
 
-        Calendar cal = Calendar.getInstance();
-        cal.setTime(aluno.getDataNasc());
-
-        String nascimento = String.format("%02d/%02d/%d",
-                cal.get(Calendar.DAY_OF_MONTH),
-                cal.get(Calendar.MONTH) + 1,
-                cal.get(Calendar.YEAR));
+        String nascimento = u.DataParaString(aluno.getDataNasc());
 
         List<String> linhas = new ArrayList<>();
         linhas.add("Matrícula: " + aluno.getMatricula());

@@ -11,6 +11,8 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import com.uespi.pooproject.Bean.Aluno;
 import com.uespi.pooproject.persistance.HibernateUtil;
+import java.util.List;
+import com.uespi.pooproject.utils.Utils;
 
 
 /**
@@ -20,6 +22,7 @@ import com.uespi.pooproject.persistance.HibernateUtil;
 public class AlunoDados {
 
     public ArrayList<Aluno> alunosLista = new ArrayList();
+    public Utils u = new Utils();
 
     public void salvarAluno(Aluno a) {
         SessionFactory factory = HibernateUtil.getSessionFactory();
@@ -39,7 +42,7 @@ public class AlunoDados {
 
             transaction.commit();
 
-            alunosLista.add(a);
+            alunosLista.add(a); // Apenas salva o aluno localmente quando o mesmo é adicionado no banco de dados
 
         } catch (Exception e) {
             if (transaction != null && transaction.isActive()) {
@@ -49,7 +52,7 @@ public class AlunoDados {
         }
        
     }
-
+ 
     public boolean excluirAluno(int matricula) {
         for (int i = 0; i < alunosLista.size(); i++) {
             if (alunosLista.get(i).getMatricula() == matricula) {
@@ -69,7 +72,7 @@ public class AlunoDados {
         }
         return null;
     }
-
+    
     public Aluno[] acharAlunosNovoVelho() {
         int idadeNovo = alunosLista.getFirst().getIdade();
         int idadeVelho = alunosLista.getFirst().getIdade();
@@ -97,6 +100,24 @@ public class AlunoDados {
 
         Aluno[] alunos = {alunoNovo, alunoVelho};
         return alunos;
+    }
+    
+    public String listarAlunos() {
+        List<String> linhas = new ArrayList<>();
+        
+        for (Aluno a : alunosLista) {
+            String nascimento = u.DataParaString(a.getDataNasc());
+        
+            linhas.add("----------");
+            linhas.add("Matrícula: " + a.getMatricula());
+            linhas.add("Nome: " + a.getNome());
+            linhas.add("Nascimento: " + nascimento);
+            linhas.add("CPF: " + a.getCPF());
+            linhas.add("Telefone: " + a.getTelefone());
+            linhas.add("----------");
+        }
+        
+        return String.join("\n", linhas);
     }
 
     public int tamanho() {

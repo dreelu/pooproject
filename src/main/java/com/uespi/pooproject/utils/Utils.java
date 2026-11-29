@@ -11,7 +11,7 @@ import java.util.Calendar;
  * @author andre
  */
 public class Utils {
-    public Date converterData(String data) {
+    public Date StringParaData(String data) {
         try {
             String[] partes = data.split("/"); // Divide a sting recebidad de data sempre que encontra uma barra
 
@@ -32,6 +32,18 @@ public class Utils {
             throw new IllegalArgumentException("Data inválida!");
         }
     }
+    
+    public String DataParaString(Date data) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(data);
+
+        String nascimento = String.format("%02d/%02d/%d",
+                cal.get(Calendar.DAY_OF_MONTH),
+                cal.get(Calendar.MONTH) + 1,
+                cal.get(Calendar.YEAR));
+       
+        return nascimento;
+    } 
     
     public int calcularIdade(Date data) {
         try {

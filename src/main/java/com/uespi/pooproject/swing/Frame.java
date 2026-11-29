@@ -212,10 +212,6 @@ public class Frame extends javax.swing.JFrame {
 
     }//GEN-LAST:event_botaoInsercaoActionPerformed
 
-    private void botaoListagemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoListagemActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_botaoListagemActionPerformed
-
     private void botaoSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSalvarActionPerformed
         int matricula;
         String nome;
@@ -232,7 +228,7 @@ public class Frame extends javax.swing.JFrame {
             cpf = cpfInput.getText();
             telefone = telefoneInput.getText();
 
-            date = u.converterData(dataNascimento);
+            date = u.StringParaData(dataNascimento);
             
         } catch (Exception e) {
             throw new InputMismatchException("Input inválido.");
@@ -328,6 +324,11 @@ public class Frame extends javax.swing.JFrame {
         TelaMaisNovoMaisVelho tela = new TelaMaisNovoMaisVelho(this, true, ad);
         tela.setVisible(true);
     }//GEN-LAST:event_botaoNovoVelhoActionPerformed
+
+    private void botaoListagemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoListagemActionPerformed
+        TelaListagem tela = new TelaListagem(this, true, ad);
+        tela.setVisible(true);
+    }//GEN-LAST:event_botaoListagemActionPerformed
 
     /**
      * @param args the command line arguments
