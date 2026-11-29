@@ -52,7 +52,6 @@ public class Frame extends javax.swing.JFrame {
         botaoExcluir = new javax.swing.JButton();
         botaoPesquisa = new javax.swing.JButton();
         botaoNovoVelho = new javax.swing.JButton();
-        botaoInsercao = new javax.swing.JButton();
         botaoListagem = new javax.swing.JButton();
         cpfInput = new javax.swing.JFormattedTextField();
         telefoneInput = new javax.swing.JFormattedTextField();
@@ -116,9 +115,6 @@ public class Frame extends javax.swing.JFrame {
         botaoNovoVelho.setToolTipText("");
         botaoNovoVelho.addActionListener(this::botaoNovoVelhoActionPerformed);
 
-        botaoInsercao.setText("Inserção");
-        botaoInsercao.addActionListener(this::botaoInsercaoActionPerformed);
-
         botaoListagem.setText("Listagem");
         botaoListagem.addActionListener(this::botaoListagemActionPerformed);
 
@@ -175,9 +171,8 @@ public class Frame extends javax.swing.JFrame {
                                 .addGap(18, 18, 18)
                                 .addComponent(botaoNovoVelho)
                                 .addGap(18, 18, 18)
-                                .addComponent(botaoInsercao)
-                                .addGap(18, 18, 18)
-                                .addComponent(botaoListagem)))
+                                .addComponent(botaoListagem)
+                                .addGap(0, 0, Short.MAX_VALUE)))
                         .addGap(10, 10, 10))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(idadeLabel)
@@ -224,17 +219,12 @@ public class Frame extends javax.swing.JFrame {
                     .addComponent(botaoExcluir)
                     .addComponent(botaoPesquisa)
                     .addComponent(botaoNovoVelho)
-                    .addComponent(botaoInsercao)
                     .addComponent(botaoListagem))
                 .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void botaoInsercaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoInsercaoActionPerformed
-
-    }//GEN-LAST:event_botaoInsercaoActionPerformed
 
     private void botaoSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSalvarActionPerformed
         int matricula;
@@ -397,7 +387,6 @@ public class Frame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botaoExcluir;
-    private javax.swing.JButton botaoInsercao;
     private javax.swing.JButton botaoListagem;
     private javax.swing.JButton botaoNovoVelho;
     private javax.swing.JButton botaoPesquisa;

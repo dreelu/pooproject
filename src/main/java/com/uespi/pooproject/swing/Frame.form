@@ -54,9 +54,8 @@
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="botaoNovoVelho" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="botaoInsercao" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="botaoListagem" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                           </Group>
                       </Group>
                       <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
@@ -112,7 +111,6 @@
                   <Component id="botaoExcluir" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="botaoPesquisa" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="botaoNovoVelho" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="botaoInsercao" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="botaoListagem" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
@@ -216,14 +214,6 @@
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="botaoNovoVelhoActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JButton" name="botaoInsercao">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Inser&#xe7;&#xe3;o"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="botaoInsercaoActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JButton" name="botaoListagem">
