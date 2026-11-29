@@ -61,6 +61,11 @@ public class Frame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
 
         matriculaLabel.setText("Matrícula");
 
@@ -357,8 +362,13 @@ public class Frame extends javax.swing.JFrame {
     }//GEN-LAST:event_posicaoTextFieldFocusLost
 
     private void posicaoTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_posicaoTextFieldActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_posicaoTextFieldActionPerformed
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        TelaInicio tela = new TelaInicio(this, true, ad);
+        tela.setVisible(true);
+    }//GEN-LAST:event_formWindowOpened
 
     /**
      * @param args the command line arguments

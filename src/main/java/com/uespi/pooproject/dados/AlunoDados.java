@@ -13,8 +13,6 @@ import com.uespi.pooproject.Bean.Aluno;
 import com.uespi.pooproject.persistance.HibernateUtil;
 import java.util.List;
 import com.uespi.pooproject.utils.Utils;
-import com.uespi.pooproject.dados.RemocaoAlunoDAO;
-
 
 /**
  *
