@@ -40,6 +40,12 @@ public class Aluno {
     private Date dataNascimento;
     
     @Column (
+            name = "idade",
+            nullable = false
+    )
+    private int idade;
+            
+    @Column (
             name = "telefone",
             nullable = false,
             length = 14
@@ -59,15 +65,13 @@ public class Aluno {
     public Date getDataNasc() { return dataNascimento; }
     public String getTelefone() { return telefone; }
     public String getCPF() { return cpf; }
-    
-    public int getIdade() { 
-        return u.calcularIdade(dataNascimento);
-    }
+    public int getIdade() {return idade; }
     
     // Setters
     public void setMatricula(int matricula) { this.matricula = matricula; }
     public void setNome(String nome) { this.nome = nome; }
-    public void setDataNasc(Date dataNascimento) {this.dataNascimento = dataNascimento; }
+    public void setDataNasc(Date dataNascimento) { this.dataNascimento = dataNascimento; }
+    public void setIdade(int idade) { this.idade = idade; }
     public void setTelefone(String telefone) { this.telefone = telefone; } 
     public void setCPF(String CPF) { this.cpf = CPF; }
     

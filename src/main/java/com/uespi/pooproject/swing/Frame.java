@@ -238,6 +238,7 @@ public class Frame extends javax.swing.JFrame {
         a.setMatricula(matricula);
         a.setNome(nome);
         a.setDataNasc(date);
+        a.setIdade(u.calcularIdade(date));
         a.setCPF(cpf);
         a.setTelefone(telefone);
         ad.salvarAluno(a);
