@@ -45,9 +45,10 @@ public class TelaPesquisa extends javax.swing.JDialog {
         pesquisarButton = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         resultadoArea = new javax.swing.JTextArea();
+        jLabel2 = new javax.swing.JLabel();
+        qntAlunosTextField = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(500, 250));
 
         jLabel1.setText("Matrícula");
 
@@ -59,6 +60,12 @@ public class TelaPesquisa extends javax.swing.JDialog {
         resultadoArea.setRows(5);
         jScrollPane1.setViewportView(resultadoArea);
 
+        jLabel2.setText("Quantidade de Alunos: ");
+
+        qntAlunosTextField.setEditable(false);
+        qntAlunosTextField.setColumns(3);
+        qntAlunosTextField.setText("0");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -67,16 +74,21 @@ public class TelaPesquisa extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(matriculaInput)
                                 .addGap(18, 18, 18)
                                 .addComponent(pesquisarButton)))
-                        .addGap(14, 14, 14))))
+                        .addGap(14, 14, 14))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(qntAlunosTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -88,8 +100,12 @@ public class TelaPesquisa extends javax.swing.JDialog {
                     .addComponent(matriculaInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(pesquisarButton))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 13, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(qntAlunosTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 16, Short.MAX_VALUE))
         );
 
         pack();
@@ -123,14 +139,17 @@ public class TelaPesquisa extends javax.swing.JDialog {
         linhas.add("Telefone: " + aluno.getTelefone());
 
         resultadoArea.setText(String.join("\n", linhas));
+        qntAlunosTextField.setText(String.valueOf(dados.tamanho()));
     }//GEN-LAST:event_pesquisarButtonActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField matriculaInput;
     private javax.swing.JButton pesquisarButton;
+    private javax.swing.JTextField qntAlunosTextField;
     private javax.swing.JTextArea resultadoArea;
     // End of variables declaration//GEN-END:variables
 
