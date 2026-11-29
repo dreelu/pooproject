@@ -13,6 +13,7 @@ import com.uespi.pooproject.Bean.Aluno;
 import com.uespi.pooproject.persistance.HibernateUtil;
 import java.util.List;
 import com.uespi.pooproject.utils.Utils;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -137,9 +138,22 @@ public class AlunoDados {
         return alunosLista.get(posicao);
     }
     
+    public boolean carregarAlunos() {
+        try {
+            Session session = factory.openSession();
+        
+            alunosLista = session.createQuery("FROM Aluno", Aluno.class).getResultList();
+        
+            session.close();
+            return true;
+            
+        } catch (Exception e) {
+            throw e;
+        }
+
+    }
+    
     public int tamanho() {
         return alunosLista.size();
     }
-    
-
 }

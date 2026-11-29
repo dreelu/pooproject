@@ -10,6 +10,7 @@ import com.uespi.pooproject.Bean.Aluno;
 import com.uespi.pooproject.dados.AlunoDados;
 import com.uespi.pooproject.utils.Utils;
 import java.util.InputMismatchException;
+import javax.swing.JOptionPane;
  
 /**
  *
@@ -356,8 +357,21 @@ public class Frame extends javax.swing.JFrame {
     }//GEN-LAST:event_posicaoTextFieldActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        TelaInicio tela = new TelaInicio(this, true, ad);
-        tela.setVisible(true);
+        try{
+            ad.carregarAlunos();
+            
+            JOptionPane.showMessageDialog(
+                this,
+                "Alunos carregados com sucesso!"
+            );
+            
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Algo deu errado durante a comunicação com o banco de dados. Alterando para método local."
+            );
+        }
+        
     }//GEN-LAST:event_formWindowOpened
 
     /**
