@@ -12,7 +12,7 @@ import com.uespi.pooproject.dados.AlunoDados;
 public class TelaListagem extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaListagem.class.getName());
-    private static AlunoDados ad;
+    private final AlunoDados ad;
             
     /**
      * Creates new form TelaListagem
