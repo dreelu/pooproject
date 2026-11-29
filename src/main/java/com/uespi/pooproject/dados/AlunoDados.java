@@ -115,6 +115,7 @@ public class AlunoDados {
             linhas.add("Matrícula: " + a.getMatricula());
             linhas.add("Nome: " + a.getNome());
             linhas.add("Nascimento: " + nascimento);
+            linhas.add("Idade " + a.getIdade());
             linhas.add("CPF: " + a.getCPF());
             linhas.add("Telefone: " + a.getTelefone());
             linhas.add("----------");

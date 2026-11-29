@@ -118,6 +118,7 @@ public class TelaPesquisa extends javax.swing.JDialog {
         linhas.add("Matrícula: " + aluno.getMatricula());
         linhas.add("Nome: " + aluno.getNome());
         linhas.add("Nascimento: " + nascimento);
+        linhas.add("Idade: " + aluno.getIdade());
         linhas.add("CPF: " + aluno.getCPF());
         linhas.add("Telefone: " + aluno.getTelefone());
 
