@@ -27,7 +27,7 @@ public class AlunoDados {
     public RemocaoAlunoDAO rm = new RemocaoAlunoDAO();
     public SessionFactory factory = HibernateUtil.getSessionFactory();
 
-    public void salvarAluno(Aluno a) {
+    public void salvarAluno(Aluno a, int pos) {
         
         for (Aluno al : alunosLista) {
             if (al.getMatricula() == a.getMatricula()) {
@@ -44,7 +44,14 @@ public class AlunoDados {
 
             transaction.commit();
 
-            alunosLista.add(a); // Apenas salva o aluno localmente quando o mesmo é adicionado no banco de dados
+            // Apenas salva o aluno localmente quando o mesmo é adicionado no banco de dados
+            if (pos == -1) { // Caso seja especificado posição
+                alunosLista.add(a);
+            } else if (pos >= 0){ // Caso não seja
+                if (pos >= alunosLista.size()) alunosLista.add(a); 
+                else alunosLista.add(pos, a);
+            }
+            
 
         } catch (Exception e) {
             if (transaction != null && transaction.isActive()) {
