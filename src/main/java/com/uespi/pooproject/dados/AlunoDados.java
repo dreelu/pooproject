@@ -6,7 +6,11 @@ package com.uespi.pooproject.dados;
 
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import com.uespi.pooproject.Bean.Aluno;
+import com.uespi.pooproject.persistance.HibernateUtil;
 
 
 /**
@@ -18,6 +22,7 @@ public class AlunoDados {
     public ArrayList<Aluno> alunosLista = new ArrayList();
 
     public void salvarAluno(Aluno a) {
+        SessionFactory factory = HibernateUtil.getSessionFactory();
         
         for (Aluno al : alunosLista) {
             if (al.getMatricula() == a.getMatricula()) {
@@ -25,8 +30,24 @@ public class AlunoDados {
             }
         }
         
+        Transaction transaction = null;
+
+        try (Session session = factory.openSession()) {
+            transaction = session.beginTransaction();
+
+            session.persist(a);
+
+            transaction.commit();
+
             alunosLista.add(a);
 
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+                e.printStackTrace();
+            }
+        }
+       
     }
 
     public boolean excluirAluno(int matricula) {

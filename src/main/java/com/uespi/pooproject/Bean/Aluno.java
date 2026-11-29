@@ -6,21 +6,51 @@ package com.uespi.pooproject.Bean;
 
 import java.util.Date;
 import com.uespi.pooproject.utils.Utils;
-import java.util.Calendar;
+import jakarta.persistence.*;
 /**
  *
  * @author CTU
  */
+
+@Entity
+@Table(name = "aluno")
 public class Aluno {
     public Aluno(){};
     
-    private Utils u = new Utils();
+    @Transient
+    final private Utils u = new Utils();
     
     // Atributos
+    @Id
     private int matricula;
+    
+    @Column (
+            name = "nome",
+            nullable = false,
+            length = 100
+    )
     private String nome;
-    private Date dataNascimento; 
+    
+    @Temporal(TemporalType.DATE)
+    @Column (
+            name = "dataNascimento",
+            nullable = false,
+            length = 8    
+    )
+    private Date dataNascimento;
+    
+    @Column (
+            name = "telefone",
+            nullable = false,
+            length = 14
+    )
     private String telefone;
+    
+    @Column (
+            name = "cpf",
+            nullable = false,
+            length = 14
+    )
     private String cpf; 
     
     // Getters

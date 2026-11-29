@@ -10,7 +10,7 @@ import com.uespi.pooproject.Bean.Aluno;
 import com.uespi.pooproject.dados.AlunoDados;
 import com.uespi.pooproject.utils.Utils;
 import java.util.InputMismatchException;
-
+ 
 /**
  *
  * @author nego
@@ -234,8 +234,6 @@ public class Frame extends javax.swing.JFrame {
 
             date = u.converterData(dataNascimento);
             
-            
-            System.out.println("Deu certo!!"); //testeeeeeeeeeeeeeeeeeeee
         } catch (Exception e) {
             throw new InputMismatchException("Input inválido.");
         }
