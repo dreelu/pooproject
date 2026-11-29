@@ -5,6 +5,7 @@
 package com.uespi.pooproject.swing;
 
 import com.uespi.pooproject.dados.AlunoDados;
+import com.uespi.pooproject.Bean.Aluno;
 
 /**
  *
@@ -35,13 +36,13 @@ public class TelaExcluir extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        matriculaLabel = new javax.swing.JLabel();
-        matriculaInput = new javax.swing.JTextField();
+        posicaoLabel = new javax.swing.JLabel();
+        posicaoInput = new javax.swing.JTextField();
         botaoExcluir = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        matriculaLabel.setText("Matrícula");
+        posicaoLabel.setText("Posição");
 
         botaoExcluir.setText("EXCLUIR");
         botaoExcluir.addActionListener(this::botaoExcluirActionPerformed);
@@ -53,8 +54,8 @@ public class TelaExcluir extends javax.swing.JDialog {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(matriculaLabel)
-                    .addComponent(matriculaInput, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(posicaoLabel)
+                    .addComponent(posicaoInput, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(botaoExcluir, javax.swing.GroupLayout.DEFAULT_SIZE, 94, Short.MAX_VALUE)
                 .addContainerGap())
@@ -65,9 +66,9 @@ public class TelaExcluir extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(matriculaLabel)
+                        .addComponent(posicaoLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(matriculaInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(posicaoInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(botaoExcluir, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
@@ -77,33 +78,33 @@ public class TelaExcluir extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void botaoExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirActionPerformed
+        
+        boolean excluido = false;
+        int matricula = -1;
+        
         try {
-            int matricula = Integer.parseInt(matriculaInput.getText().trim());
+            int posicao = Integer.parseInt(posicaoInput.getText().trim());
 
-            boolean excluido = ad.excluirAluno(matricula);
+            Aluno a = ad.buscarAlunoPorPosicao(posicao);
+            matricula = a.getMatricula();
+            
+            excluido = ad.excluirAluno(a);
 
-            if (excluido) {
-                javax.swing.JOptionPane.showMessageDialog(
-                        this,
-                        "Aluno excluído com sucesso!"
-                );
-
-                matriculaInput.setText("");
-
-            } else {
-                javax.swing.JOptionPane.showMessageDialog(
-                        this,
-                        "Aluno não encontrado!"
-                );
-            }
-
-        } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Digite uma matrícula válida!"
+        } catch (ArrayIndexOutOfBoundsException e) {
+           javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Digite uma posicao válida!"
             );
         }
-        // TODO add your handling code here:
+        
+        if (excluido) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Aluno excluído com sucesso!\nMatrícula: " + matricula
+            );
+        }
+
+
     }//GEN-LAST:event_botaoExcluirActionPerformed
 
     /**
@@ -113,7 +114,7 @@ public class TelaExcluir extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botaoExcluir;
-    private javax.swing.JTextField matriculaInput;
-    private javax.swing.JLabel matriculaLabel;
+    private javax.swing.JTextField posicaoInput;
+    private javax.swing.JLabel posicaoLabel;
     // End of variables declaration//GEN-END:variables
 }

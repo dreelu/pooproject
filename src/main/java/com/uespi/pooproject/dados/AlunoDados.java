@@ -13,6 +13,7 @@ import com.uespi.pooproject.Bean.Aluno;
 import com.uespi.pooproject.persistance.HibernateUtil;
 import java.util.List;
 import com.uespi.pooproject.utils.Utils;
+import com.uespi.pooproject.dados.RemocaoAlunoDAO;
 
 
 /**
@@ -21,8 +22,9 @@ import com.uespi.pooproject.utils.Utils;
  */
 public class AlunoDados {
 
-    public ArrayList<Aluno> alunosLista = new ArrayList();
+    public List<Aluno> alunosLista = new ArrayList();
     public Utils u = new Utils();
+    public RemocaoAlunoDAO rm = new RemocaoAlunoDAO();
 
     public void salvarAluno(Aluno a) {
         SessionFactory factory = HibernateUtil.getSessionFactory();
@@ -53,15 +55,16 @@ public class AlunoDados {
        
     }
  
-    public boolean excluirAluno(int matricula) {
-        for (int i = 0; i < alunosLista.size(); i++) {
-            if (alunosLista.get(i).getMatricula() == matricula) {
-                alunosLista.remove(i);
-                return true;
-            }
+    public boolean excluirAluno(Aluno a) {
+        List lista = rm.removerAluno(alunosLista, a);
+        
+        if (lista == null) {
+            return false;
         }
-
-        return false;
+        else {
+            alunosLista = lista;
+            return true;
+        }
     }
 
     public Aluno pesquisarAluno(int matricula) {
@@ -120,6 +123,14 @@ public class AlunoDados {
         return String.join("\n", linhas);
     }
 
+    public Aluno buscarAlunoPorPosicao(int posicao) {
+        if (posicao < 0  || posicao > alunosLista.size()-1) {
+            throw new ArrayIndexOutOfBoundsException("Posição inválida");
+        }
+        
+        return alunosLista.get(posicao);
+    }
+    
     public int tamanho() {
         return alunosLista.size();
     }
