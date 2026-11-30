@@ -240,6 +240,8 @@ public class Frame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /* --- Botões --- */
+
     private void botaoSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSalvarActionPerformed
         int matricula;
         String nome;
@@ -273,6 +275,53 @@ public class Frame extends javax.swing.JFrame {
         int pos = Integer.parseInt(posicaoTextField.getText());
         ad.salvarAluno(a, pos);     
     }//GEN-LAST:event_botaoSalvarActionPerformed
+
+    private void botaoPesquisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoPesquisaActionPerformed
+       
+        TelaPesquisa tela = new TelaPesquisa(this, true, ad);
+        tela.setVisible(true);
+        
+    }//GEN-LAST:event_botaoPesquisaActionPerformed
+    
+    private void botaoExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirActionPerformed
+
+        TelaExcluir tela = new TelaExcluir(this, true, ad);
+        tela.setVisible(true);
+
+    }//GEN-LAST:event_botaoExcluirActionPerformed
+
+    private void botaoNovoVelhoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoNovoVelhoActionPerformed
+        TelaMaisNovoMaisVelho tela = new TelaMaisNovoMaisVelho(this, true, ad);
+        tela.setVisible(true);
+    }//GEN-LAST:event_botaoNovoVelhoActionPerformed
+
+    private void botaoListagemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoListagemActionPerformed
+        TelaListagem tela = new TelaListagem(this, true, ad);
+        tela.setVisible(true);
+    }//GEN-LAST:event_botaoListagemActionPerformed
+
+    private void botaoExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExportarActionPerformed
+        try {
+            ad.salvarCSV();
+            
+            JOptionPane.showMessageDialog(
+                    this,
+                    "CSV gerado com sucesso!"
+            );
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Algo deu errado durante o processo de geração do CSV."
+            );
+        }
+    }//GEN-LAST:event_botaoExportarActionPerformed
+
+    private void botaoAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarActionPerformed
+        TelaAtualizar tela = new TelaAtualizar(this, true, ad);
+        tela.setVisible(true);
+    }//GEN-LAST:event_botaoAtualizarActionPerformed
+
+    /* --- Formatação --- */
 
     private void dataNascInputFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_dataNascInputFocusLost
         String dataDigitada = dataNascInput.getText();
@@ -329,42 +378,6 @@ public class Frame extends javax.swing.JFrame {
 
     }//GEN-LAST:event_dataNascInputKeyTyped
 
-    private void botaoPesquisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoPesquisaActionPerformed
-       
-        TelaPesquisa tela = new TelaPesquisa(this, true, ad);
-        tela.setVisible(true);
-        
-    }//GEN-LAST:event_botaoPesquisaActionPerformed
-
-    // Botões
-    
-    private void botaoExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirActionPerformed
-
-        TelaExcluir tela = new TelaExcluir(this, true, ad);
-        tela.setVisible(true);
-
-    }//GEN-LAST:event_botaoExcluirActionPerformed
-
-    private void botaoNovoVelhoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoNovoVelhoActionPerformed
-        TelaMaisNovoMaisVelho tela = new TelaMaisNovoMaisVelho(this, true, ad);
-        tela.setVisible(true);
-    }//GEN-LAST:event_botaoNovoVelhoActionPerformed
-
-    private void botaoListagemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoListagemActionPerformed
-        TelaListagem tela = new TelaListagem(this, true, ad);
-        tela.setVisible(true);
-    }//GEN-LAST:event_botaoListagemActionPerformed
-
-    private void posicaoTextFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_posicaoTextFieldFocusLost
-        if (posicaoTextField.getText().trim().isBlank()) {
-            posicaoTextField.setText("-1");
-        }
-    }//GEN-LAST:event_posicaoTextFieldFocusLost
-
-    private void posicaoTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_posicaoTextFieldActionPerformed
-        
-    }//GEN-LAST:event_posicaoTextFieldActionPerformed
-
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         try{
             ad.carregarAlunos();
@@ -383,26 +396,15 @@ public class Frame extends javax.swing.JFrame {
         
     }//GEN-LAST:event_formWindowOpened
 
-    private void botaoExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExportarActionPerformed
-        try {
-            ad.salvarCSV();
-            
-            JOptionPane.showMessageDialog(
-                    this,
-                    "CSV gerado com sucesso!"
-            );
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Algo deu errado durante o processo de geração do CSV."
-            );
+    private void posicaoTextFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_posicaoTextFieldFocusLost
+        if (posicaoTextField.getText().trim().isBlank()) {
+            posicaoTextField.setText("-1");
         }
-    }//GEN-LAST:event_botaoExportarActionPerformed
+    }//GEN-LAST:event_posicaoTextFieldFocusLost
 
-    private void botaoAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarActionPerformed
-        TelaAtualizar tela = new TelaAtualizar(this, true, ad);
-        tela.setVisible(true);
-    }//GEN-LAST:event_botaoAtualizarActionPerformed
+    private void posicaoTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_posicaoTextFieldActionPerformed
+        
+    }//GEN-LAST:event_posicaoTextFieldActionPerformed
 
     /**
      * @param args the command line arguments
