@@ -66,6 +66,24 @@ public class AlunoDados {
     public boolean excluirAluno(Aluno a) {
         List lista = rm.removerAluno(alunosLista, a);
         
+        Transaction transaction = null;
+        
+        try (Session session = factory.openSession()) {
+            
+            transaction = session.beginTransaction();
+            
+            session.remove(a);
+            
+            transaction.commit();
+            
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+                e.printStackTrace();
+            }
+        }
+        
+        
         if (lista == null) {
             return false;
         }
