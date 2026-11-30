@@ -13,7 +13,9 @@ import com.uespi.pooproject.Bean.Aluno;
 import com.uespi.pooproject.persistance.HibernateUtil;
 import java.util.List;
 import com.uespi.pooproject.utils.Utils;
-import javax.swing.JOptionPane;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 
 /**
  *
@@ -151,6 +153,30 @@ public class AlunoDados {
             throw e;
         }
 
+    }
+    
+    public void salvarCSV() {
+        try (BufferedWriter writer = new BufferedWriter(
+            new FileWriter("alunos.txt"))) {
+
+            writer.write("Matricula,Nome,Data de Nascimento,Telefone,CPF");
+            writer.newLine();
+
+            for (Aluno aluno : alunosLista) {
+                writer.write(
+                    aluno.getMatricula() + ";" +
+                    aluno.getNome() + ";" +
+                    aluno.getDataNasc() + ";" +
+                    aluno.getTelefone() + ";" +
+                    aluno.getCPF()
+                );
+
+                writer.newLine();
+        }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
     
     public int tamanho() {

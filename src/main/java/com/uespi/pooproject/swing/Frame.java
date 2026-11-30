@@ -58,6 +58,7 @@ public class Frame extends javax.swing.JFrame {
         telefoneInput = new javax.swing.JFormattedTextField();
         jLabel1 = new javax.swing.JLabel();
         posicaoTextField = new javax.swing.JTextField();
+        botaoExportar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -142,6 +143,9 @@ public class Frame extends javax.swing.JFrame {
         });
         posicaoTextField.addActionListener(this::posicaoTextFieldActionPerformed);
 
+        botaoExportar.setText("Exportar");
+        botaoExportar.addActionListener(this::botaoExportarActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -173,6 +177,8 @@ public class Frame extends javax.swing.JFrame {
                                 .addComponent(botaoNovoVelho)
                                 .addGap(18, 18, 18)
                                 .addComponent(botaoListagem)
+                                .addGap(18, 18, 18)
+                                .addComponent(botaoExportar)
                                 .addGap(0, 0, Short.MAX_VALUE)))
                         .addGap(10, 10, 10))
                     .addGroup(layout.createSequentialGroup()
@@ -220,7 +226,8 @@ public class Frame extends javax.swing.JFrame {
                     .addComponent(botaoExcluir)
                     .addComponent(botaoPesquisa)
                     .addComponent(botaoNovoVelho)
-                    .addComponent(botaoListagem))
+                    .addComponent(botaoListagem)
+                    .addComponent(botaoExportar))
                 .addContainerGap())
         );
 
@@ -369,10 +376,31 @@ public class Frame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(
                 this,
                 "Algo deu errado durante a comunicação com o banco de dados. Alterando para método local."
-            );
+            );                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
         }
         
     }//GEN-LAST:event_formWindowOpened
+
+    private void botaoExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExportarActionPerformed
+        try {
+            ad.salvarCSV();
+            
+            JOptionPane.showMessageDialog(
+                    this,
+                    "CSV gerado com sucesso!"
+            );
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Algo deu errado durante o processo de geração do CSV."
+            );
+        }
+        
+        
+        
+        
+        
+    }//GEN-LAST:event_botaoExportarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -401,6 +429,7 @@ public class Frame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botaoExcluir;
+    private javax.swing.JButton botaoExportar;
     private javax.swing.JButton botaoListagem;
     private javax.swing.JButton botaoNovoVelho;
     private javax.swing.JButton botaoPesquisa;
