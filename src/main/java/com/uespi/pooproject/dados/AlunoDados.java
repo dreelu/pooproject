@@ -173,7 +173,7 @@ public class AlunoDados {
 
     }
     
-    public void salvarCSV() {
+    public boolean salvarCSV() {
         try (BufferedWriter writer = new BufferedWriter(
             new FileWriter("alunos.txt"))) {
 
@@ -189,12 +189,18 @@ public class AlunoDados {
                     aluno.getCPF()
                 );
 
-                writer.newLine();
-        }
+                writer.newLine();    
+            }
+            return true;
+            
 
         } catch (IOException e) {
             e.printStackTrace();
         }
+        
+        return false;
+    }
+    
     }
     
     public int tamanho() {
