@@ -129,10 +129,7 @@ public class TelaMaisNovoMaisVelho extends javax.swing.JDialog {
         MaisVelhoIdadeInput.setText(String.valueOf(alunos[1].getIdade()));
     }//GEN-LAST:event_formWindowOpened
 
-    /**
-     * @param args the command line arguments
-     */
- 
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField MaisNovoIdadeInput;

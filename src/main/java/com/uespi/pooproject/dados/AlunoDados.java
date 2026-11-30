@@ -42,7 +42,7 @@ public class AlunoDados {
         try (Session session = factory.openSession()) {
             transaction = session.beginTransaction();
 
-            session.persist(a);
+            session.persist(a); // Adiciona o aluno no banco de dados
 
             transaction.commit();
 
@@ -57,7 +57,7 @@ public class AlunoDados {
 
         } catch (Exception e) {
             if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
+                transaction.rollback(); // Reverte a operação no banco de dados
                 e.printStackTrace();
             }
         }
@@ -73,13 +73,13 @@ public class AlunoDados {
             
             transaction = session.beginTransaction();
             
-            session.remove(a);
+            session.remove(a); // Remove o aluno do banco de dados
             
             transaction.commit();
             
         } catch (Exception e) {
             if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
+                transaction.rollback(); // Reverte a operação no banco de dados
                 e.printStackTrace();
             }
         }

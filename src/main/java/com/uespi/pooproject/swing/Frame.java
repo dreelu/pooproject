@@ -57,7 +57,7 @@ public class Frame extends javax.swing.JFrame {
         cpfInput = new javax.swing.JFormattedTextField();
         telefoneInput = new javax.swing.JFormattedTextField();
         jLabel1 = new javax.swing.JLabel();
-        posicaoTextField = new javax.swing.JTextField();
+        posicaoInput = new javax.swing.JTextField();
         botaoExportar = new javax.swing.JButton();
         botaoAtualizar = new javax.swing.JButton();
 
@@ -134,14 +134,7 @@ public class Frame extends javax.swing.JFrame {
 
         jLabel1.setText("Posição");
 
-        posicaoTextField.setColumns(2);
-        posicaoTextField.setText("-1");
-        posicaoTextField.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusLost(java.awt.event.FocusEvent evt) {
-                posicaoTextFieldFocusLost(evt);
-            }
-        });
-        posicaoTextField.addActionListener(this::posicaoTextFieldActionPerformed);
+        posicaoInput.setColumns(2);
 
         botaoExportar.setText("Exportar");
         botaoExportar.addActionListener(this::botaoExportarActionPerformed);
@@ -201,7 +194,7 @@ public class Frame extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(posicaoTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(posicaoInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(157, 157, 157))))
         );
         layout.setVerticalGroup(
@@ -224,7 +217,7 @@ public class Frame extends javax.swing.JFrame {
                     .addComponent(cpfInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(telefoneInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel1)
-                    .addComponent(posicaoTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(posicaoInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 185, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(botaoSalvar)
@@ -272,8 +265,10 @@ public class Frame extends javax.swing.JFrame {
         a.setCPF(cpf);
         a.setTelefone(telefone);
         
-        int pos = Integer.parseInt(posicaoTextField.getText());
-        ad.salvarAluno(a, pos);     
+        int pos = posicaoInput.getText().isBlank() ? -1 : Integer.parseInt(posicaoInput.getText());
+        ad.salvarAluno(a, pos);
+        posicaoInput.setText("");
+        JOptionPane.showMessageDialog(this, "Aluno adicionado com sucesso!");
     }//GEN-LAST:event_botaoSalvarActionPerformed
 
     private void botaoPesquisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoPesquisaActionPerformed
@@ -396,16 +391,6 @@ public class Frame extends javax.swing.JFrame {
         
     }//GEN-LAST:event_formWindowOpened
 
-    private void posicaoTextFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_posicaoTextFieldFocusLost
-        if (posicaoTextField.getText().trim().isBlank()) {
-            posicaoTextField.setText("-1");
-        }
-    }//GEN-LAST:event_posicaoTextFieldFocusLost
-
-    private void posicaoTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_posicaoTextFieldActionPerformed
-        
-    }//GEN-LAST:event_posicaoTextFieldActionPerformed
-
     /**
      * @param args the command line arguments
      */
@@ -450,7 +435,7 @@ public class Frame extends javax.swing.JFrame {
     private javax.swing.JLabel matriculaLabel;
     private javax.swing.JTextField nomeInput;
     private javax.swing.JLabel nomeLabel;
-    private javax.swing.JTextField posicaoTextField;
+    private javax.swing.JTextField posicaoInput;
     private javax.swing.JFormattedTextField telefoneInput;
     private javax.swing.JLabel telefoneLabel;
     // End of variables declaration//GEN-END:variables
