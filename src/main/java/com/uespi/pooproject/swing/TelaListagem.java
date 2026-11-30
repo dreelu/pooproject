@@ -5,6 +5,9 @@
 package com.uespi.pooproject.swing;
 
 import com.uespi.pooproject.dados.AlunoDados;
+import com.uespi.pooproject.Bean.Aluno;
+import com.uespi.pooproject.utils.Utils;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author andre
@@ -13,6 +16,7 @@ public class TelaListagem extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaListagem.class.getName());
     private final AlunoDados ad;
+    private final Utils u = new Utils();
             
     /**
      * Creates new form TelaListagem
@@ -32,19 +36,35 @@ public class TelaListagem extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        listaAlunos = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tabela = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Listagem");
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowOpened(java.awt.event.WindowEvent evt) {
                 formWindowOpened(evt);
             }
         });
 
-        listaAlunos.setColumns(20);
-        listaAlunos.setRows(5);
-        jScrollPane1.setViewportView(listaAlunos);
+        tabela.setAutoCreateRowSorter(true);
+        tabela.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Matrícula", "Nome", "DataNasc", "Idade", "Telefone", "CPF"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        jScrollPane2.setViewportView(tabela);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -52,14 +72,14 @@ public class TelaListagem extends javax.swing.JDialog {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 388, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 822, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 316, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 316, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -69,17 +89,21 @@ public class TelaListagem extends javax.swing.JDialog {
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         
         if (ad.tamanho() == 0) {
-            listaAlunos.setText("Alunos insuficientes.");
             throw new IllegalArgumentException("Alunos insuficientes.");
         }
         
-        listaAlunos.setText(ad.listarAlunos());
+        DefaultTableModel modelo = (DefaultTableModel) tabela.getModel();
+        
+        for (Aluno a : ad.alunosLista) {
+            String date = u.DataParaString(a.getDataNasc());
+            modelo.addRow(new Object[] { a.getMatricula(), a.getNome(), date, a.getIdade(), a.getTelefone(), a.getCPF() });
+        }
         
     }//GEN-LAST:event_formWindowOpened
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea listaAlunos;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable tabela;
     // End of variables declaration//GEN-END:variables
 }

@@ -129,25 +129,6 @@ public class AlunoDados {
         Aluno[] alunos = {alunoNovo, alunoVelho};
         return alunos;
     }
-    
-    public String listarAlunos() {
-        List<String> linhas = new ArrayList<>();
-        
-        for (Aluno a : alunosLista) {
-            String nascimento = u.DataParaString(a.getDataNasc());
-        
-            linhas.add("----------");
-            linhas.add("Matrícula: " + a.getMatricula());
-            linhas.add("Nome: " + a.getNome());
-            linhas.add("Nascimento: " + nascimento);
-            linhas.add("Idade " + a.getIdade());
-            linhas.add("CPF: " + a.getCPF());
-            linhas.add("Telefone: " + a.getTelefone());
-            linhas.add("----------");
-        }
-        
-        return String.join("\n", linhas);
-    }
 
     public Aluno buscarAlunoPorPosicao(int posicao) {
         if (posicao < 0  || posicao > alunosLista.size()-1) {
