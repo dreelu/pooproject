@@ -5,6 +5,7 @@
 package com.uespi.pooproject.utils;
 import java.util.Date;
 import java.util.Calendar;
+import com.uespi.pooproject.Bean.Aluno;
 
 /**
  *
@@ -12,6 +13,10 @@ import java.util.Calendar;
  */
 public class Utils {
     public Date StringParaData(String data) {
+        
+        
+        if (data.isBlank() || data.isEmpty()) return null;
+        
         try {
             String[] partes = data.split("/"); // Divide a sting recebidad de data sempre que encontra uma barra
 
@@ -46,6 +51,9 @@ public class Utils {
     } 
     
     public int calcularIdade(Date data) {
+        
+        if (data == null) return 0;
+        
         try {
             Calendar calNascimento = Calendar.getInstance();
             calNascimento.setTime(data);
@@ -64,5 +72,9 @@ public class Utils {
         } catch (Exception e) {
             throw new IllegalArgumentException("Data inválida!");
         }
+    }
+    
+    public String limparString(String s) {
+        return s.replaceAll("[.()\\-]", "");
     }
 }

@@ -16,6 +16,7 @@ import com.uespi.pooproject.utils.Utils;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ListIterator;
 
 /**
  *
@@ -201,6 +202,48 @@ public class AlunoDados {
         return false;
     }
     
+    public boolean atualizarAluno(int matricula, Aluno aSrc) {
+        Aluno aTarg = pesquisarAluno(matricula);
+        if (aTarg == null) {
+            return false;
+        }
+        
+        if (!aSrc.getNome().isBlank()) { aTarg.setNome(aSrc.getNome()); }
+        if (!aSrc.getTelefone().isBlank()) { aTarg.setTelefone(aSrc.getCPF()); }
+        if (!aSrc.getCPF().isBlank()) { aTarg.setCPF(aSrc.getCPF()); }
+        if (aSrc.getDataNasc() != null) { aTarg.setDataNasc(aSrc.getDataNasc()); aTarg.setIdade(aSrc.getIdade()); }
+        
+        
+        ListIterator<Aluno> li = alunosLista.listIterator();
+        
+        while (li.hasNext()) {
+            Aluno a = li.next();
+            
+            if (a.getMatricula() == matricula) {
+                li.set(aTarg);
+                break;
+            }
+        }
+                
+        
+        
+        Transaction transaction = null;
+        
+        try (Session session = factory.openSession()) {
+            transaction = session.beginTransaction();
+            
+            session.merge(aTarg);
+                    
+            transaction.commit();
+            
+            return true;
+        } catch (Exception e) {
+            if (transaction == null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            
+            return false;
+        }
     }
     
     public int tamanho() {

@@ -59,6 +59,7 @@ public class Frame extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         posicaoTextField = new javax.swing.JTextField();
         botaoExportar = new javax.swing.JButton();
+        botaoAtualizar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -93,7 +94,6 @@ public class Frame extends javax.swing.JFrame {
                 dataNascInputFocusLost(evt);
             }
         });
-        dataNascInput.addActionListener(this::dataNascInputActionPerformed);
         dataNascInput.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 dataNascInputKeyTyped(evt);
@@ -146,6 +146,9 @@ public class Frame extends javax.swing.JFrame {
         botaoExportar.setText("Exportar");
         botaoExportar.addActionListener(this::botaoExportarActionPerformed);
 
+        botaoAtualizar.setText("Atualizar");
+        botaoAtualizar.addActionListener(this::botaoAtualizarActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -172,6 +175,8 @@ public class Frame extends javax.swing.JFrame {
                                 .addGap(18, 18, 18)
                                 .addComponent(botaoExcluir)
                                 .addGap(18, 18, 18)
+                                .addComponent(botaoAtualizar)
+                                .addGap(18, 18, 18)
                                 .addComponent(botaoPesquisa)
                                 .addGap(18, 18, 18)
                                 .addComponent(botaoNovoVelho)
@@ -181,7 +186,7 @@ public class Frame extends javax.swing.JFrame {
                                 .addComponent(botaoExportar)
                                 .addGap(0, 0, Short.MAX_VALUE)))
                         .addGap(10, 10, 10))
-                    .addGroup(layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(idadeLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(idadeInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -227,7 +232,8 @@ public class Frame extends javax.swing.JFrame {
                     .addComponent(botaoPesquisa)
                     .addComponent(botaoNovoVelho)
                     .addComponent(botaoListagem)
-                    .addComponent(botaoExportar))
+                    .addComponent(botaoExportar)
+                    .addComponent(botaoAtualizar))
                 .addContainerGap())
         );
 
@@ -267,10 +273,6 @@ public class Frame extends javax.swing.JFrame {
         int pos = Integer.parseInt(posicaoTextField.getText());
         ad.salvarAluno(a, pos);     
     }//GEN-LAST:event_botaoSalvarActionPerformed
-
-    private void dataNascInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dataNascInputActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_dataNascInputActionPerformed
 
     private void dataNascInputFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_dataNascInputFocusLost
         String dataDigitada = dataNascInput.getText();
@@ -395,12 +397,12 @@ public class Frame extends javax.swing.JFrame {
                 "Algo deu errado durante o processo de geração do CSV."
             );
         }
-        
-        
-        
-        
-        
     }//GEN-LAST:event_botaoExportarActionPerformed
+
+    private void botaoAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarActionPerformed
+        TelaAtualizar tela = new TelaAtualizar(this, true, ad);
+        tela.setVisible(true);
+    }//GEN-LAST:event_botaoAtualizarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -428,6 +430,7 @@ public class Frame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton botaoAtualizar;
     private javax.swing.JButton botaoExcluir;
     private javax.swing.JButton botaoExportar;
     private javax.swing.JButton botaoListagem;
