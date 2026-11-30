@@ -123,8 +123,6 @@ public class AlunoDados {
                 idadeVelho = a.getIdade();
                 alunoVelho = a;
             }
-            
-            System.out.println(a.getIdade());
            
         }
 
